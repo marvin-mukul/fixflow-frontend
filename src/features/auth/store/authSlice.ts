@@ -58,7 +58,11 @@ export const refreshSession = createAsyncThunk<AuthResponse, void, RejectConfig>
   'auth/refreshSession',
   async (_, { rejectWithValue }) => {
     try {
-      return await authApi.refresh()
+      // Tabs share one refresh cookie that rotates on each use; a cross-tab lock stops two tabs
+      // from spending the same cookie at once (the loser would be logged out).
+      return await (navigator.locks
+        ? navigator.locks.request('fixflow-auth-refresh', () => authApi.refresh())
+        : authApi.refresh())
     } catch (error) {
       return rejectWithValue(toApiError(error))
     }
@@ -130,8 +134,10 @@ const authSlice = createSlice({
         setSession(state, action.payload)
         state.initialized = true
       })
-      .addCase(refreshSession.rejected, (state) => {
-        clear(state)
+      .addCase(refreshSession.rejected, (state, action) => {
+        // Only the server saying the session is invalid (4xx) logs out; a network blip or 5xx doesn't.
+        const status = action.payload?.status ?? 0
+        if (status >= 400 && status < 500) clear(state)
         state.initialized = true
       })
       .addCase(logout.fulfilled, clear)

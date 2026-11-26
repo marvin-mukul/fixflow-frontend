@@ -81,9 +81,13 @@ api.interceptors.response.use(
         const token = await refreshOnce()
         config.headers.Authorization = `Bearer ${token}`
         return api.request(config)
-      } catch {
-        handlers?.onSessionExpired()
-        navigateTo(PATHS.LOGIN, { replace: true })
+      } catch (refreshError) {
+        // Log out only when the server rejected the session; offline or 5xx keeps the user signed in.
+        const { status } = toApiError(refreshError)
+        if (status >= 400 && status < 500) {
+          handlers?.onSessionExpired()
+          navigateTo(PATHS.LOGIN, { replace: true })
+        }
         throw apiError
       }
     }
