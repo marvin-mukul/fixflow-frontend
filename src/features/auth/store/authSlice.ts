@@ -134,9 +134,13 @@ const authSlice = createSlice({
         clear(state)
         state.initialized = true
       })
-      // Logout clears locally even if the API call fails.
       .addCase(logout.fulfilled, clear)
-      .addCase(logout.rejected, clear)
+      // Clear only when the server answered (e.g. session already invalid). Offline, the session is
+      // still live on the server, so keep it and let the caller show an error.
+      .addCase(logout.rejected, (state, action) => {
+        const status = action.payload?.status ?? 0
+        if (status >= 400 && status < 500) clear(state)
+      })
   },
 })
 

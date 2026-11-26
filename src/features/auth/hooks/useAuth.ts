@@ -31,6 +31,7 @@ export function useAuth() {
       (p: ChangePasswordPayload) => dispatch(changePassword(p)).unwrap(),
       [dispatch],
     ),
-    logout: useCallback(() => dispatch(logout()), [dispatch]),
+    /** Rejects when the server could not be reached; the user stays signed in. */
+    logout: useCallback(() => dispatch(logout()).unwrap(), [dispatch]),
   }
 }
