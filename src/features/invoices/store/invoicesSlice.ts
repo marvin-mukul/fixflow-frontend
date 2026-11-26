@@ -44,7 +44,7 @@ async function openCheckout(checkout: CheckoutInstruction) {
   if (env.PAYMENT_PROVIDER !== 'cashfree') {
     throw new Error('Online checkout is not configured in this app (set VITE_PAYMENT_PROVIDER=cashfree).')
   }
-  await openCashfreeCheckout(checkout.sessionId)
+  await openCashfreeCheckout(checkout.sessionId, env.CASHFREE_MODE)
 }
 
 export const fetchInvoice = createApiThunk('invoices/fetchOne', (id: string) => invoicesApi.get(id))

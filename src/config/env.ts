@@ -7,4 +7,6 @@ export const env = {
   MAPBOX_TOKEN: import.meta.env.VITE_MAPBOX_TOKEN ?? '',
   /** `cashfree` enables loading the Cashfree JS SDK for `sdk` checkouts. */
   PAYMENT_PROVIDER: (import.meta.env.VITE_PAYMENT_PROVIDER === 'cashfree' ? 'cashfree' : 'mock') as PaymentProviderName,
+  /** Cashfree checkout mode; must match the backend's Cashfree keys. */
+  CASHFREE_MODE: (import.meta.env.VITE_CASHFREE_MODE === 'production' ? 'production' : 'sandbox') as 'sandbox' | 'production',
 } as const
