@@ -20,6 +20,8 @@ interface ReasonDialogProps {
   confirmLabel: string
   destructive?: boolean
   minLength?: number
+  /** Match the server's limit for this reason (most endpoints allow 500). */
+  maxLength?: number
   trigger: ReactElement
   triggerLabel: ReactNode
   /** Resolve to close; reject with an `Error`/`ApiError` to show its message. */
@@ -34,6 +36,7 @@ export function ReasonDialog({
   confirmLabel,
   destructive = false,
   minLength = 3,
+  maxLength = 500,
   trigger,
   triggerLabel,
   onSubmit,
@@ -57,6 +60,10 @@ export function ReasonDialog({
   const submit = async () => {
     if (reason.trim().length < minLength) {
       setError(`Please give a reason (at least ${minLength} characters).`)
+      return
+    }
+    if (reason.trim().length > maxLength) {
+      setError(`Please keep the reason under ${maxLength} characters.`)
       return
     }
     setBusy(true)
