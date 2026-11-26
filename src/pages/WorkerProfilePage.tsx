@@ -14,7 +14,7 @@ export default function WorkerProfilePage() {
         title="Profile & availability"
         description="What customers see and where you get leads."
         actions={
-          profile && (
+          profile?.verificationStatus === 'VERIFIED' && (
             <Link
               to={buildPath(PATHS.WORKER_PUBLIC_PROFILE, { id: profile.id })}
               className={buttonVariants({ variant: 'outline' })}
