@@ -6,6 +6,8 @@ export const PATHS = {
   FORBIDDEN: '/403',
   SERVER_ERROR: '/500',
   ACCEPT_INVITATION: '/invitations/:token',
+  /** Backend-style links in emails (`/requests/:id`); redirected to the app route. */
+  EMAIL_REQUEST_LINK: '/requests/*',
 
   CUSTOMER_HOME: '/app',
   CUSTOMER_PROPERTIES: '/app/properties',
