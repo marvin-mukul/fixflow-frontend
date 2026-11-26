@@ -205,7 +205,7 @@ export function SettingsForm({ canEdit }: SettingsFormProps) {
                     id="settings-gstOnCommission"
                     label="Charge GST on commission"
                     description="Adds GST on the platform commission deducted from payouts."
-                    checked={field.value}
+                    checked={field.value ?? false}
                     onCheckedChange={field.onChange}
                     disabled={readOnly}
                   />
