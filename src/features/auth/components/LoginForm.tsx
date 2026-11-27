@@ -74,6 +74,9 @@ export function LoginForm() {
                 {isSubmitting ? 'Logging in…' : 'Log in'}
               </Button>
               <FieldDescription className="text-center">
+                <Link to={PATHS.FORGOT_PASSWORD}>Forgot password?</Link>
+              </FieldDescription>
+              <FieldDescription className="text-center">
                 Don&apos;t have an account? <Link to={PATHS.REGISTER}>Sign up</Link>
               </FieldDescription>
             </Field>

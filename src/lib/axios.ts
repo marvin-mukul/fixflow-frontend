@@ -30,7 +30,14 @@ declare module 'axios' {
 type RetriableConfig = InternalAxiosRequestConfig & { _retry?: boolean }
 
 /** Endpoints whose 401/403 must reach the caller untouched (forms show them). */
-const AUTH_ENDPOINTS = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/logout']
+const AUTH_ENDPOINTS = [
+  '/auth/login',
+  '/auth/register',
+  '/auth/refresh',
+  '/auth/logout',
+  '/auth/forgot-password',
+  '/auth/reset-password',
+]
 
 let handlers: AuthHandlers | null = null
 let refreshPromise: Promise<string> | null = null

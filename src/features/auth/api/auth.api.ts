@@ -27,6 +27,12 @@ export const authApi = {
     const { data } = await api.get<User>('/auth/me')
     return data
   },
+  async forgotPassword(email: string) {
+    await api.post('/auth/forgot-password', { email })
+  },
+  async resetPassword(token: string, password: string) {
+    await api.post('/auth/reset-password', { token, password })
+  },
   async changePassword(payload: ChangePasswordPayload) {
     const { data } = await api.post<AuthResponse>('/auth/change-password', payload)
     return data
