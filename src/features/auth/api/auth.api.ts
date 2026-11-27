@@ -33,6 +33,9 @@ export const authApi = {
   async resetPassword(token: string, password: string) {
     await api.post('/auth/reset-password', { token, password })
   },
+  async deleteAccount(password: string) {
+    await api.delete('/auth/me', { data: { password } })
+  },
   async changePassword(payload: ChangePasswordPayload) {
     const { data } = await api.post<AuthResponse>('/auth/change-password', payload)
     return data

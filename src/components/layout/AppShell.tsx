@@ -12,6 +12,8 @@ interface AppShellProps {
   navItems: NavItem[]
   user: ShellUser
   onLogout: () => void
+  /** Shows "Delete account" in the user menu when set. */
+  onDeleteAccount?: () => void
   /** Right side of the top bar (e.g. notification bell). */
   headerActions?: ReactNode
 }
