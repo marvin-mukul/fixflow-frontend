@@ -89,6 +89,7 @@ export function JobTrackingPanel({ jobId, onChanged, renderExtra }: JobTrackingP
                   description="Tell us what is wrong. An admin reviews the job and both sides are notified."
                   label="What went wrong?"
                   minLength={10}
+                  maxLength={1000}
                   confirmLabel="Raise dispute"
                   destructive
                   trigger={<Button variant="outline" />}

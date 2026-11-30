@@ -5,7 +5,7 @@
 const SDK_URL = 'https://sdk.cashfree.com/js/v3/cashfree.js'
 
 interface CashfreeInstance {
-  checkout: (options: { paymentSessionId: string; redirectTarget?: '_self' | '_blank' | '_top' | '_modal' }) => Promise<unknown>
+  checkout: (options: { paymentSessionId: string; redirectTarget?: '_self' | '_blank' | '_top' | '_modal' }) => Promise<{ error?: { message?: string } } | undefined>
 }
 type CashfreeFactory = (options: { mode: 'sandbox' | 'production' }) => CashfreeInstance
 
@@ -37,7 +37,9 @@ function loadSdk(): Promise<CashfreeFactory> {
 }
 
 /** Opens the Cashfree hosted checkout in the current tab. */
-export async function openCashfreeCheckout(paymentSessionId: string, mode: 'sandbox' | 'production' = 'sandbox') {
+export async function openCashfreeCheckout(paymentSessionId: string, mode: 'sandbox' | 'production') {
   const factory = await loadSdk()
-  await factory({ mode }).checkout({ paymentSessionId, redirectTarget: '_self' })
+  const result = await factory({ mode }).checkout({ paymentSessionId, redirectTarget: '_self' })
+  // The SDK resolves (not rejects) with `error` when the session is invalid, e.g. a mode/key mismatch.
+  if (result?.error) throw new Error(result.error.message || 'Could not open the payment page')
 }

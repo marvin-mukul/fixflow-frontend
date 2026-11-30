@@ -1,4 +1,4 @@
-import { ChevronsUpDownIcon, KeyRoundIcon, LogOutIcon } from 'lucide-react'
+import { ChevronsUpDownIcon, KeyRoundIcon, LogOutIcon, Trash2Icon } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import {
@@ -44,7 +44,13 @@ function UserSummary({ user }: { user: ShellUser }) {
   )
 }
 
-export function NavUser({ user, onLogout }: { user: ShellUser; onLogout: () => void }) {
+interface NavUserProps {
+  user: ShellUser
+  onLogout: () => void
+  onDeleteAccount?: () => void
+}
+
+export function NavUser({ user, onLogout, onDeleteAccount }: NavUserProps) {
   const { isMobile } = useSidebar()
   const navigate = useNavigate()
   return (
@@ -76,6 +82,12 @@ export function NavUser({ user, onLogout }: { user: ShellUser; onLogout: () => v
                 <KeyRoundIcon />
                 Change password
               </DropdownMenuItem>
+              {onDeleteAccount && (
+                <DropdownMenuItem onClick={onDeleteAccount}>
+                  <Trash2Icon />
+                  Delete account
+                </DropdownMenuItem>
+              )}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem variant="destructive" onClick={onLogout}>

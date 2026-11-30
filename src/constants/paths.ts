@@ -3,9 +3,14 @@ export const PATHS = {
   LOGIN: '/login',
   REGISTER: '/register',
   CHANGE_PASSWORD: '/change-password',
+  FORGOT_PASSWORD: '/forgot-password',
+  /** Link from the reset email (`?token=`). */
+  RESET_PASSWORD: '/reset-password',
   FORBIDDEN: '/403',
   SERVER_ERROR: '/500',
   ACCEPT_INVITATION: '/invitations/:token',
+  /** Backend-style links in emails (`/requests/:id`); redirected to the app route. */
+  EMAIL_REQUEST_LINK: '/requests/*',
 
   CUSTOMER_HOME: '/app',
   CUSTOMER_PROPERTIES: '/app/properties',

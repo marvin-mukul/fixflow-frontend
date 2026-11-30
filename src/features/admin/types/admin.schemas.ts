@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { passwordSchema } from '@/utils/passwordSchema'
 
 /** Mirrors the backend `CreateCategoryBody`. */
 export const categorySchema = z.object({
@@ -12,9 +13,9 @@ export const categorySchema = z.object({
 export type CategoryValues = z.infer<typeof categorySchema>
 
 export const createAdminSchema = z.object({
-  name: z.string().trim().min(2, 'At least 2 characters'),
+  name: z.string().trim().min(2, 'At least 2 characters').max(100, 'At most 100 characters'),
   email: z.string().trim().min(1, 'Email is required').pipe(z.email('Enter a valid email')),
-  password: z.string().min(8, 'At least 8 characters'),
+  password: passwordSchema,
 })
 export type CreateAdminValues = z.infer<typeof createAdminSchema>
 

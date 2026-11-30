@@ -1,13 +1,5 @@
 import { z } from 'zod'
-
-/** Mirrors the backend `PasswordSchema`. */
-export const passwordSchema = z
-  .string()
-  .min(8, 'At least 8 characters')
-  .max(72, 'At most 72 characters')
-  .regex(/[a-z]/, 'Needs a lowercase letter')
-  .regex(/[A-Z]/, 'Needs an uppercase letter')
-  .regex(/[0-9]/, 'Needs a digit')
+import { passwordSchema } from '@/utils/passwordSchema'
 
 const emailSchema = z.string().trim().min(1, 'Email is required').pipe(z.email('Enter a valid email'))
 
@@ -44,3 +36,17 @@ export const changePasswordSchema = z
     message: 'Choose a password different from the current one',
   })
 export type ChangePasswordValues = z.infer<typeof changePasswordSchema>
+
+export const forgotPasswordSchema = z.object({ email: emailSchema })
+export type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>
+
+export const resetPasswordSchema = z
+  .object({
+    password: passwordSchema,
+    confirmPassword: z.string().min(1, 'Confirm your new password'),
+  })
+  .refine((v) => v.password === v.confirmPassword, {
+    path: ['confirmPassword'],
+    message: 'Passwords do not match',
+  })
+export type ResetPasswordValues = z.infer<typeof resetPasswordSchema>

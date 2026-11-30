@@ -20,6 +20,14 @@ export const authRoutes: RouteObject[] = [
             path: PATHS.REGISTER,
             lazy: () => import('@/pages/RegisterPage').then((m) => ({ Component: m.default })),
           },
+          {
+            path: PATHS.FORGOT_PASSWORD,
+            lazy: () => import('@/pages/ForgotPasswordPage').then((m) => ({ Component: m.default })),
+          },
+          {
+            path: PATHS.RESET_PASSWORD,
+            lazy: () => import('@/pages/ResetPasswordPage').then((m) => ({ Component: m.default })),
+          },
         ],
       },
     ],

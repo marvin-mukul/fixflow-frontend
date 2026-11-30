@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Field, FieldGroup } from '@/components/ui/field'
 import { FormErrorAlert } from '@/features/auth/components/FormErrorAlert'
 import { useAuth } from '@/features/auth/hooks/useAuth'
+import { useLogout } from '@/features/auth/hooks/useLogout'
 import {
   changePasswordSchema,
   type ChangePasswordValues,
@@ -22,6 +23,7 @@ const FIELDS = ['currentPassword', 'newPassword'] as const
 export function ChangePasswordForm() {
   const { user, changePassword } = useAuth()
   const navigate = useNavigate()
+  const logout = useLogout()
   const [formError, setFormError] = useState<string | null>(null)
   const forced = user?.mustChangePassword ?? false
   const {
@@ -89,6 +91,17 @@ export function ChangePasswordForm() {
               <Button type="submit" disabled={isSubmitting}>
                 {isSubmitting ? 'Saving…' : 'Update password'}
               </Button>
+              <div className="flex justify-between">
+                {/* A forced change has nowhere to go back to; logging out is the only way out. */}
+                {!forced && (
+                  <Button type="button" variant="ghost" onClick={() => navigate(-1)}>
+                    Back
+                  </Button>
+                )}
+                <Button type="button" variant="ghost" className="ml-auto" onClick={() => void logout()}>
+                  Log out
+                </Button>
+              </div>
             </Field>
           </FieldGroup>
         </form>

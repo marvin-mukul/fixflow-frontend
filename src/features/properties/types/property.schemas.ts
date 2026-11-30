@@ -4,12 +4,12 @@ const optionalText = z.string().trim().max(200)
 
 /** Mirrors the backend `PropertyBody` (lat/lng bounds cover India). */
 export const propertySchema = z.object({
-  label: z.string().trim().min(2, 'At least 2 characters').max(100),
+  label: z.string().trim().min(2, 'At least 2 characters').max(80, 'At most 80 characters'),
   type: z.enum(['HOUSE', 'FLAT', 'OTHER']),
   addressLine1: z.string().trim().min(3, 'At least 3 characters').max(200),
   addressLine2: optionalText,
-  city: z.string().trim().min(2, 'City is required'),
-  state: z.string().trim().min(2, 'State is required'),
+  city: z.string().trim().min(2, 'City is required').max(80, 'At most 80 characters'),
+  state: z.string().trim().min(2, 'State is required').max(80, 'At most 80 characters'),
   pincode: z.string().trim().regex(/^[1-9][0-9]{5}$/, 'Enter a 6-digit pincode'),
   lat: z
     .number({ error: 'Pick the location on the map or enter coordinates' })

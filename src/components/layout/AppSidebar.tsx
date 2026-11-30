@@ -21,6 +21,7 @@ interface AppSidebarProps extends ComponentProps<typeof Sidebar> {
   navItems: NavItem[]
   user: ShellUser
   onLogout: () => void
+  onDeleteAccount?: () => void
 }
 
 export function AppSidebar({
@@ -29,6 +30,7 @@ export function AppSidebar({
   navItems,
   user,
   onLogout,
+  onDeleteAccount,
   ...props
 }: AppSidebarProps) {
   return (
@@ -47,7 +49,7 @@ export function AppSidebar({
         <NavMain label={roleLabel} items={navItems} />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={user} onLogout={onLogout} />
+        <NavUser user={user} onLogout={onLogout} onDeleteAccount={onDeleteAccount} />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

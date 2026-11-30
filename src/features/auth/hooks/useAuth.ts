@@ -1,10 +1,12 @@
 import { useCallback } from 'react'
+import { authApi } from '@/features/auth/api/auth.api'
 import {
   changePassword,
   login,
   logout,
   register,
   selectAuth,
+  sessionCleared,
 } from '@/features/auth/store/authSlice'
 import type {
   ChangePasswordPayload,
@@ -31,6 +33,14 @@ export function useAuth() {
       (p: ChangePasswordPayload) => dispatch(changePassword(p)).unwrap(),
       [dispatch],
     ),
-    logout: useCallback(() => dispatch(logout()), [dispatch]),
+    /** Rejects when the server could not be reached; the user stays signed in. */
+    deleteAccount: useCallback(
+      async (password: string) => {
+        await authApi.deleteAccount(password)
+        dispatch(sessionCleared())
+      },
+      [dispatch],
+    ),
+    logout: useCallback(() => dispatch(logout()).unwrap(), [dispatch]),
   }
 }

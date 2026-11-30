@@ -1,7 +1,13 @@
-import type { RouteObject } from 'react-router'
+import { redirect, type RouteObject } from 'react-router'
 import { PATHS } from '@/constants/paths'
+import { resolveAppLink } from '@/utils/appLinks'
 
 export const publicRoutes: RouteObject[] = [
+  {
+    // Email "Open" links use backend paths; send them to the matching app page.
+    path: PATHS.EMAIL_REQUEST_LINK,
+    loader: ({ request }) => redirect(resolveAppLink(new URL(request.url).pathname) ?? PATHS.CUSTOMER_REQUESTS),
+  },
   {
     path: PATHS.HOME,
     lazy: () => import('@/pages/LandingPage').then((m) => ({ Component: m.default })),
